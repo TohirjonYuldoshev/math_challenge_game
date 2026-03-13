@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Challenge</title>
+</head>
+<body>
+<h1>Math Challenge</h1>
+<div id="question"></div>
+<input type="number" id="answer" placeholder="Your answer">
+<button id="submit">Submit</button>
+<div id="score">Score: 0</div>
+<script>
+let score=0;
+
+function generateQuestion(){
+    let a=Math.floor(Math.random()*10)+1;
+    let b=Math.floor(Math.random()*10)+1;
+    window.correct = a+b;
+    document.getElementById('question').innerText = `What is ${a} + ${b}?`;
+}
+
+document.getElementById('submit').addEventListener('click', ()=>{
+    let user = Number(document.getElementById('answer').value);
+    if(user === window.correct){
+        score++;
+        alert("Correct!");
+    } else {
+        alert("Wrong! Correct answer: "+window.correct);
+    }
+    document.getElementById('score').innerText = "Score: "+score;
+    document.getElementById('answer').value='';
+    generateQuestion();
+});
+
+generateQuestion();
+</script>
+</body>
+</html>
